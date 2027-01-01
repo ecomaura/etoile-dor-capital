@@ -15,9 +15,7 @@ if(f)f.onsubmit=e=>{e.preventDefault();open(url([...new FormData(f)].map(([k,v])
 const bar=document.body.appendChild(document.createElement('i'));bar.className='bar';
 const dock=document.body.appendChild(document.createElement('a'));dock.className='btn dock';dock.href='contact.html';dock.textContent='Investor Enquiry';
 if(f)dock.remove();
-const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-const onScroll=()=>{const max=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${max?scrollY/max:0})`;dock.classList.toggle('show',scrollY>500&&scrollY<max-200);
-const hw=document.querySelector('.hero .w');if(motion&&scrollY<innerHeight)hw.style.translate=`0 ${scrollY*.12}px`};
+const onScroll=()=>{const max=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${max?scrollY/max:0})`;dock.classList.toggle('show',scrollY>500&&scrollY<max-200);};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 document.querySelectorAll('.grid article').forEach(a=>{a.style.transitionDelay=[...a.parentNode.children].indexOf(a)%4*.1+'s';
 a.addEventListener('transitionend',()=>a.style.transitionDelay='',{once:true});
